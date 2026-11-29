@@ -1,0 +1,43 @@
+public class Controller {
+
+    Model model;
+    View view;
+
+    String operation = "";
+
+    public  Controller(Model model, View view) {
+
+        this.model = model;
+        this.view = view;
+
+        view.plus.addActionListener(e -> operation = "+");
+        view.minus.addActionListener(e -> operation = "-");
+        view.multiply.addActionListener(e -> operation = "*");
+        view.divide.addActionListener(e -> operation = "/");
+
+        view.equal.addActionListener(e -> calculate());
+    }
+
+    public void calculate() {
+
+        String a = view.number1.getText();
+        String b = view.number2.getText();
+
+        if (a.isEmpty() || b.isEmpty()) {
+            view.result.setText("Введите числа");
+            return;
+        }
+
+        if (operation.equals("")) {
+            view.result.setText("Выберите действие");
+            return;
+        }
+
+        double num1 = Double.parseDouble(a);
+        double num2 = Double.parseDouble(b);
+
+        double answer = model.calculate(num1, num2, operation);
+
+        view.result.setText("" + answer);
+    }
+}
